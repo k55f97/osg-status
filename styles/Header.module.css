@@ -33,3 +33,14 @@
     color: var(--mantine-color-body);
   }
 }
+
+/* Main-site navigation: only where the single-row header still fits (>= 62em = 992px). */
+.mainNav {
+  display: none;
+}
+
+@media (min-width: 62em) {
+  .mainNav {
+    display: block;
+  }
+}
