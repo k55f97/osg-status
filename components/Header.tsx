@@ -36,7 +36,7 @@ function OsgMark() {
 }
 
 // Main-site top navigation (English wording, same order as openshopgraph.com/en/).
-// Hidden below the `sm` breakpoint like before: the status page keeps its single-row header.
+// Shown from the `md` breakpoint (see Header.module.css .mainNav): the status page keeps its single-row header.
 const MAIN_NAV: { label: string; path: string }[] = [
   { label: 'All shops', path: '/en/shops/' },
   { label: 'Categories', path: '/en/category/' },
@@ -86,7 +86,14 @@ export default function Header({ style }: { style?: React.CSSProperties }) {
         </div>
 
         <Group gap={5} visibleFrom="sm">
-          {[links[0]!, ...mainNav].map(linkToElement)}
+          {linkToElement(links[0]!, 0)}
+          {mainNav.map((n, i) => (
+            // From `md` (992 px) only: brand + 4 links + Incidents + highlight link need ~890 px, so
+            // between 768 and ~890 px the row would wrap onto a second line (measured by the checker).
+            <a key={`main-${i}`} href={n.link} className={`${classes.link} ${classes.mainNav}`}>
+              {n.label}
+            </a>
+          ))}
           {links.slice(1).map((l, i) => linkToElement(l, i + 100))}
         </Group>
 

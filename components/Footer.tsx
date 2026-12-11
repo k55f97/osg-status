@@ -3,7 +3,7 @@ import classes from '@/styles/Footer.module.css'
 import { pageConfig } from '@/uptime.config'
 
 // Footer structure and wording follow openshopgraph.com/en/ (columns, legal row).
-// Links are absolute to the canonical host; the status page itself is the "Status" entry.
+// Links are absolute to the canonical host. The main-site "Status" entry is left out: this page is the status page.
 const BRAND_LINK =
   (pageConfig.links || []).find((l) => l.highlight)?.link.replace(/\/$/, '') ?? 'https://openshopgraph.com'
 
