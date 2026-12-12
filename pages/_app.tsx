@@ -1,4 +1,5 @@
 import '@mantine/core/styles.css'
+import '@/design/design.css'
 import '@/styles/osg-fonts.css'
 import '@/styles/osg-theme.css'
 import type { AppProps } from 'next/app'

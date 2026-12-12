@@ -1,0 +1,27 @@
+{
+  "_erzeugt": "ERZEUGT von scripts/ci/design-paket.mjs --schreiben aus apps/frontend-v2/src/styles/site-tokens.css, apps/frontend-v2/src/styles/site-scales.css, apps/frontend-v2/src/layouts/BaseLayout.astro, shared/footerSpalten.ts",
+  "version": "15e0bb3c0fd7",
+  "quellen": {
+    "q0": {
+      "sha256": "37fd46701bd747a64ac70ec189cec5ef9307d74c3286bae4cd6c70b23c13ca57",
+      "datei": "apps/frontend-v2/src/styles/site-tokens.css"
+    },
+    "q1": {
+      "sha256": "f30ee073f441fa527932d6c7671816bbe535808aee358aa6c22a12d0a69b4470",
+      "datei": "apps/frontend-v2/src/styles/site-scales.css"
+    },
+    "q2": {
+      "sha256": "c4b2002d4c82807e52a02b447ebab68aec5db7a9a5058c4e0141380ec6142293",
+      "datei": "apps/frontend-v2/src/layouts/BaseLayout.astro"
+    },
+    "q3": {
+      "sha256": "b1ba111562cf9d08a2df20f734020e8bdf69757c65aae8b50670b380519e8839",
+      "datei": "shared/footerSpalten.ts"
+    }
+  },
+  "dateien": {
+    "design.css": "db0a3cd186698ee60fdbf5dc2bf0202a54052f9e79a94d38934d7da2ef58020e",
+    "marke.svg": "c4b2002d4c82807e52a02b447ebab68aec5db7a9a5058c4e0141380ec6142293",
+    "footerSpalten.ts": "796f3ae3b47581468daa22d95865b594dddc2d653c7d3efa2825fca5903c4f0f"
+  }
+}

@@ -1,0 +1,272 @@
+/* ERZEUGT von scripts/ci/design-paket.mjs --schreiben aus apps/frontend-v2/src/styles/site-tokens.css + apps/frontend-v2/src/styles/site-scales.css; nicht von Hand aendern. */
+/* ---- apps/frontend-v2/src/styles/site-tokens.css ---- */
+/*
+ * site-tokens.css — global design tokens of the site-v1 design system.
+ *
+ * Source of truth: DESIGN.md + approved mockup v8.1 (`osg-landing-v3.html`,
+ * 2026-07-04). Values are the WCAG-corrected v8.1 set — light `--muted`
+ * #6A6862 / `--soft` #716F68 and dark `--soft` #918D83 already carry the
+ * contrast fixes from the v8b contrast pass.
+ *
+ * Three deviations from the raw mockup, forced by the contrast gate
+ * (all text pairs >= 4.5:1 AA, enforced by scripts/verify-contrast.mjs):
+ *   light --warn  #A8770F -> #8A610B (was 3.42:1 on --warnbg, now 4.78:1)
+ *   light --bad   #C05B4D -> #AB4C3E (was 3.66:1 on --badbg,  now 4.63:1)
+ *   footer bottom #7B7A73 -> #82817A (was 4.32:1 on --dark,   now 4.76:1)
+ * Documented in DESIGN.md > Kontrast-Gate.
+ *
+ * Theme switching: light is the `:root` default; dark activates via
+ * `data-theme="dark"` on <html> (set pre-paint by the BaseLayout inline
+ * script). The legacy token layer (tokens.css, --fg/--bg) coexists until
+ * the old pages are rebuilt on this system.
+ */
+
+:root {
+  /* Grundflächen + Text */
+  --paper: #f7f6f3;
+  --ink: #141412;
+  --muted: #6a6862;
+  --soft: #716f68;
+  --hair: #e7e5df;
+  --card: #ffffff;
+  --bg2: #fbfaf8;
+  --dark: #131311;
+  --darker: #0e0e0c;
+
+  /* Oberflaechen-Stufen (UX-Vertrag 25.10.2026, Owner-Nachtrag 2 "Flaechenkontrast"):
+   * Grund -> Karte -> Karte-Hover -> Rand. Karte auf Grund hat nur ~1,08:1 Flaechenkontrast;
+   * deshalb traegt JEDE Karte den Rand --border-card (>= 3:1 gegen Grund UND Karte,
+   * WCAG 1.4.11, gemessen von scripts/verify-contrast.mjs) plus die dezente Schattenstufe.
+   * --hair bleibt die Haarlinie INNERHALB von Flaechen (Tabellenzeilen, Trenner) - er ist
+   * kein Kartenrand. Gegenprobe: die Paare in verify-contrast.mjs (Licht UND Dunkel). */
+  --surface-page: var(--paper);
+  --surface-card: var(--card);
+  --surface-card-hover: var(--rowhover);
+  --border-card: #8a8880;
+  --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.06);
+
+  /* Urteils-/Zustandsfarben (nur Datenzustände, s. DESIGN.md Tinten-Logik) */
+  --ok: #1f7a4d;
+  --okbg: #e9f3ec;
+  --warn: #8a610b;
+  --warnbg: #f6eeda;
+  --bad: #ab4c3e;
+  --badbg: #f7e9e6;
+
+  /* Chart-Tinten */
+  --c-red: #d96a5b;
+  --c-blue: #33415c;
+  --c-yellow: #cda84a;
+  --c-green: #5baa7e;
+
+  /* Stempel-Ton — ausschließlich der Prüf-AKT.
+   * R5-B4 (2026-07-24, Statusfarben-Audit): the rust/red "Stempel-Sienna"
+   * hue read as a warning on sight ("Verified" pill measured as
+   * pink/red-tinted) even though red is reserved sitewide for
+   * invalid/expired states (--bad). Re-based to a neutral graphite so
+   * "Verified" reads as neutral fact, not alarm — --bad stays the only
+   * red. Renamed --sienna/--siennabg -> --stamp/--stampbg (the old names
+   * are kept below as aliases so existing call-sites — site-ui.css's
+   * `.stamp`/`.ts`/`.codes .vmark`, go/[variant].astro's `.go-vpill` —
+   * don't need to change). Fable-review fix (2026-07-24): the first pass
+   * of this re-base picked a value byte-identical to --t2 (#4a4944),
+   * which contradicts "eigene Tinten-Farbe" below (DESIGN.md's Verified-
+   * pille doctrine) — 22 other places use --t2 as ordinary secondary
+   * text, so the pill would have silently inherited any future --t2
+   * tweak. Chosen distinct from --t2 instead. Contrast re-verified via
+   * scripts/verify-contrast.mjs (SITE_PAIRS now checks --stamp). */
+  --stamp: #3d3a36;
+  --stampbg: #efeee9;
+  --stampSoft: rgba(61, 58, 54, 0.8);
+  --stampInset: rgba(61, 58, 54, 0.25);
+  /* a11y 2026-07-12: alpha 0.78 -> 0.92 — timestamps are text; 0.78
+   * composited to 3.96:1 on card (axe). 0.92 = 5.17:1 card / 4.82:1 paper. */
+  --stampTs: rgba(61, 58, 54, 0.92);
+  /* Back-compat aliases (rename, 2026-07-24) — do not add new values
+   * here, edit --stamp* above instead. */
+  --sienna: var(--stamp);
+  --siennabg: var(--stampbg);
+  --siennaSoft: var(--stampSoft);
+  --siennaInset: var(--stampInset);
+  --siennaTs: var(--stampTs);
+
+  /* Text-Zwischenstufen */
+  --t2: #4a4944;
+  --t3: #55544e;
+  --t3b: #5c5b54;
+  --t4: #6b6a63;
+
+  /* Flächen-Details */
+  --rowline: #f2f0eb;
+  --rowhover: #fbfaf7;
+  --flash: #f3f1ea;
+  --chartbar: #e4e2db;
+  --inputborder: #cfcdc5;
+
+  /* Footer-Text auf --dark (Licht- und Dunkel-Theme identisch) */
+  --foot-text: #b8b6ae;
+  --foot-soft: #8c8a82;
+  --foot-dim: #82817a;
+
+  /* Font-Stacks (DESIGN.md Typography; echte Stacks, nie `inherit`) */
+  --font-display:
+    'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Switzer', 'Switzer Fallback', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:
+    'Switzer', 'Switzer Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-facts: 'Martian Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  --paper: #161512;
+  --ink: #edeae3;
+  --muted: #9a978e;
+  --soft: #918d83;
+  --hair: #2e2c27;
+  --card: #1e1d1a;
+  --bg2: #1a1917;
+  --dark: #0c0b0a;
+  --darker: #080807;
+
+  /* Oberflaechen-Stufen, Dunkel - Begruendung siehe Licht-Theme oben. */
+  --border-card: #706d65;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
+
+  --ok: #4caf82;
+  --okbg: #1e2e25;
+  --warn: #c9a44c;
+  --warnbg: #2e2a1e;
+  --bad: #c97a6d;
+  --badbg: #2e211e;
+
+  --c-red: #c97a6d;
+  --c-blue: #8fa3c8;
+  --c-yellow: #c9a44c;
+  --c-green: #4caf82;
+
+  /* R5-B4 (2026-07-24): same neutral re-base + rename as light — see the
+   * light-theme comment above for rationale. Distinct from --t2 dark
+   * (#c9c6bd) for the same reason (own ink, not a --t2 alias). Pre-
+   * existing, not this branch's doing: this dark value doesn't match
+   * DESIGN.md's documented dark stamp hex (`#C86A50`) either — that drift
+   * predates R5-B4 (main already shipped `#D0745A`); DESIGN.md is
+   * updated to the current shipped value below. */
+  --stamp: #d1cec6;
+  --stampbg: #26241f;
+  --stampSoft: rgba(209, 206, 198, 0.85);
+  --stampInset: rgba(209, 206, 198, 0.3);
+  --stampTs: rgba(209, 206, 198, 0.95);
+  --sienna: var(--stamp);
+  --siennabg: var(--stampbg);
+  --siennaSoft: var(--stampSoft);
+  --siennaInset: var(--stampInset);
+  --siennaTs: var(--stampTs);
+
+  --t2: #c9c6bd;
+  --t3: #b4b1a8;
+  --t3b: #afaca3;
+  --t4: #9a978e;
+
+  --rowline: #26241f;
+  --rowhover: #22211d;
+  --flash: #2a2822;
+  --chartbar: #33312b;
+  --inputborder: #4a4740;
+
+  /* Footer text identical in both themes (footer is always dark); only
+   * --dark deepens. Re-declared so the contrast gate checks the dark
+   * combination too. */
+  --foot-text: #b8b6ae;
+  --foot-soft: #8c8a82;
+  --foot-dim: #82817a;
+}
+/* ---- apps/frontend-v2/src/styles/site-scales.css ---- */
+/*
+ * site-scales.css — non-color design-scale tokens of the site-v1 system.
+ *
+ * Source of truth: DESIGN.md ("Spacing & Layout", "Motion", "Typography").
+ * This file MATERIALIZES the scales documented there as CSS custom
+ * properties so the design system is enforced by code, not by review.
+ * Every value below is copied 1:1 from DESIGN.md — no invented steps.
+ * Off-scale values that remain as raw px in site-ui.css are deliberate,
+ * documented exceptions (mockup-v8.1 literals), not scale steps.
+ *
+ * Color tokens live in site-tokens.css (parsed by the contrast gate);
+ * this file is intentionally separate so the gate's parser only ever
+ * sees color pairs.
+ */
+
+:root {
+  /* Spacing — Basis 4px. Scale: 4 / 8 / 12 / 16 / 24 / 32 plus the section steps
+   * 48 / 64 / 96. Source of the values: the one scale source named in DESIGN.md, section Skala;
+   * tests/gates/skala-wahrheit.test.ts keeps this file equal to it.
+   * Token names carry the px step; these are tokens, not utility classes. */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  /* --space-96: section step (UX-Vertrag 25.10.2026: 48/64/96), a clean multiple of the 4px base grid. */
+  --space-96: 96px;
+  /* EIN Abschnittsabstand (Owner-Befund 22.10.: uneinheitlich weit): jede Kante zwischen zwei
+   * Inhalten ist --section-gap; mobil (<= 900px, Block unten) 64. Flaechenwechsel (.section-band)
+   * teilen ihn je zur Haelfte auf beide Seiten der Kante, damit die Summe gleich bleibt. */
+  --section-gap: var(--space-96);
+
+  /* Radius — DESIGN.md: xs 5 · sm 7 · md 12 · lg 16 · pill 999. Karten 16px. */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Motion — DESIGN.md: Fades/Toast 150–250ms, ease-out rein / ease-in raus.
+   * (prefers-reduced-motion handling stays at the usage sites.) */
+  --duration-fast: 150ms;
+  --duration-slow: 250ms;
+  --ease-enter: ease-out; /* rein */
+  --ease-exit: ease-in; /* raus */
+
+  /* Z-layers — names for the levels that already exist in the codebase
+   * (site-ui.css / globals.css); no new levels invented. */
+  --z-sticky-search: 5;
+  /* feat/sticky-nav (2026-07-23): desktop sticky top bar. Above in-flow
+   * content and the mobile sticky search field, below popovers/toasts/
+   * modals/skip-link so those always win when both are on screen. */
+  --z-sticky-nav: 40;
+  --z-popover: 60;
+  --z-toast: 99;
+  --z-skip-link: 100;
+
+  /* Typography roles — DESIGN.md "Scale (Desktop)". Ranges are
+   * materialized as their documented endpoints. */
+  --text-body: 16px; /* Body 16px/1.55 */
+  --leading-body: 1.55;
+  --text-ui: 14.5px; /* UI 13.5–14.5px */
+  --text-ui-sm: 13.5px;
+  --text-facts: 13.5px; /* Faktenschicht 12–13.5px */
+  --text-facts-sm: 12px;
+  --text-eyebrow: 11.5px; /* Eyebrows 11–11.5px uppercase */
+  --text-eyebrow-sm: 11px;
+  --track-eyebrow: 0.08em; /* letter-spacing .08–.11em */
+  --track-eyebrow-wide: 0.11em;
+  --track-display: -0.02em; /* Headlines −.02 bis −.03em */
+
+  /* Font weights — the only three. Source of the values: the one scale source named in DESIGN.md,
+   * section Skala; also delivered via shared/typoSkala.ts for Worker pages;
+   * tests/gates/design-tokens.test.ts keeps both equal to it. */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+}
+
+/* B6/A5: ab hier gilt EIN mobiler Abschnittsabstand: 64 (der Footer zieht in BaseLayout nach). */
+@media (max-width: 900px) {
+  :root {
+    --section-gap: var(--space-64);
+  }
+}
