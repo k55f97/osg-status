@@ -39,14 +39,14 @@
   --osg-degraded: #b35c0a; /* white text 4.7:1 (was #d98a2b, 2.8:1) */
   --osg-nodata: #d6d3cb;
 
-  --mantine-color-body: #f7f6f3; /* --paper */
-  --mantine-color-text: #141412; /* --ink */
-  --mantine-color-white: #ffffff; /* --card, Card/Paper surfaces */
-  --mantine-color-anchor: #141412; /* --ink; chrome links read as brand, not generic blue */
-  --mantine-color-dimmed: #6a6862; /* --muted */
-  --mantine-color-default-border: #e7e5df; /* --hair */
-  --mantine-color-gray-3: #e7e5df; /* --hair; Card.Section border */
-  --mantine-primary-color-filled: #141412; /* --ink; matches .btn-dark on the main site */
+  --mantine-color-body: var(--paper);
+  --mantine-color-text: var(--ink);
+  --mantine-color-white: var(--card); /* Card/Paper surfaces */
+  --mantine-color-anchor: var(--ink); /* chrome links read as brand, not generic blue */
+  --mantine-color-dimmed: var(--muted);
+  --mantine-color-default-border: var(--hair);
+  --mantine-color-gray-3: var(--hair); /* Card.Section border */
+  --mantine-primary-color-filled: var(--ink); /* matches .btn-dark on the main site */
   --mantine-primary-color-filled-hover: #2a2a26;
 }
 
