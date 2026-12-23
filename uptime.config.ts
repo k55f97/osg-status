@@ -90,6 +90,8 @@ const workerConfig: WorkerConfig = {
       expectedCodes: [200],
       timeout: 10000,
       headers: { 'User-Agent': 'OSG-StatusCheck/1.0 (UptimeFlare)' },
+      checkProxy: 'worker://weur',
+      checkProxyFallback: true,
     },
     {
       id: 'api_health',
@@ -100,6 +102,8 @@ const workerConfig: WorkerConfig = {
       expectedCodes: [200],
       timeout: 10000,
       headers: { 'User-Agent': 'OSG-StatusCheck/1.0 (UptimeFlare)' },
+      checkProxy: 'worker://weur',
+      checkProxyFallback: true,
     },
     {
       id: 'api_ready',
@@ -120,6 +124,8 @@ const workerConfig: WorkerConfig = {
       expectedCodes: [200],
       timeout: 10000,
       headers: { 'User-Agent': 'OSG-StatusCheck/1.0 (UptimeFlare)' },
+      checkProxy: 'worker://weur',
+      checkProxyFallback: true,
     },
     {
       id: 'mcp',
@@ -131,6 +137,8 @@ const workerConfig: WorkerConfig = {
       expectedCodes: [200, 401, 405, 406],
       timeout: 10000,
       headers: { 'User-Agent': 'OSG-StatusCheck/1.0 (UptimeFlare)' },
+      checkProxy: 'worker://weur',
+      checkProxyFallback: true,
     },
     // NOTE (internal, not a leak — this comment is only in the repo):
     // Enrichment worker / database / deploy pipeline have no public endpoints.
@@ -139,14 +147,18 @@ const workerConfig: WorkerConfig = {
     // Mini health is created later, add it here as an HTTP monitor.
 
     // ---------------------------------------------------------------------
-    // SECOND CHECK REGION — exactly one, for the website only.
+    // CHECK REGIONS: the four monitors above run from western Europe
+    // ('worker://weur'), website_enam below from eastern North America.
     //
     // Why: measured 2026-07-31 from the live compacted state, 456 of 456
-    // latency samples (152 per monitor, the 12h window) carry loc "LHR" —
-    // a single run-length entry per monitor, no second value. Every monitor
-    // above omits `checkProxy`, so each check runs in whatever colo the cron
-    // worker was scheduled in. One vantage point cannot distinguish "the
-    // service is down" from "the route from this one colo is down".
+    // latency samples (152 per monitor, the 12h window) carried loc "LHR".
+    // Without `checkProxy` a check runs in whatever colo the cron worker was
+    // scheduled in, and since early November 2026 that colo rotates (31 colos
+    // seen), so no colo collected enough samples for a latency verdict.
+    // Pinning the region gives each latency series one vantage point. 'weur'
+    // is a location hint, not a pin: it applies when the Durable Object (one
+    // per monitor id) is first created, and `loc` records the colo that
+    // really answered. website_enam stays the second view on the website.
     //
     // How it works (worker/src/monitor.ts:361-401): `checkProxy` is ONE
     // value per monitor, not a list. A second region therefore means one
@@ -162,13 +174,13 @@ const workerConfig: WorkerConfig = {
     // re-checks the target locally and the run is reported from the local
     // colo, so the page never claims a region it did not actually measure.
     //
-    // Load — count the RPC calls, not the checks. monitor.ts:369-378 makes
-    // TWO calls on the DO stub per check: `getLocationAndStatus()` and then
-    // `kill()`. Cloudflare bills every RPC method call on a stub as its own
-    // session, i.e. as one request. Cron is `* * * * *` (deploy.tf:64-69),
-    // so this one extra monitor costs 2 x 1440 = 2,880 DO requests/day.
-    // Free plan cap: 100,000 DO requests/day -> 2.88% used, and room for
-    // about 34 region monitors in total, not ~69. Add them one at a time.
+    // Load: count the RPC calls, not the checks. monitor.ts makes TWO calls on
+    // the DO stub per check, `getLocationAndStatus()` and then `kill()`, each
+    // billed as one request. Cron is `*/3 * * * *` (deploy.tf), so one monitor
+    // with `checkProxy` costs 2 x 480 = 960 DO requests/day, five cost 4,800.
+    // Free plan caps per day: 100,000 requests and 13,000 GB-s duration. A
+    // check that runs into its 10 s timeout every time would put all five at
+    // about 3,200 GB-s/day (128 MB each, ~10.5 s per check).
     {
       id: 'website_enam',
       name: 'Website (North America)',
@@ -187,8 +199,8 @@ const workerConfig: WorkerConfig = {
       // See above — never remove this without removing checkProxy too.
       checkProxyFallback: true,
     },
-    // Further regions (apac, weur, …) stay OFF until this one has carried a
-    // full window cleanly. Same shape, one entry each, fallback always true.
+    // Further regions (apac, …) stay OFF. Same shape, one entry each, fallback
+    // always true.
     // ---------------------------------------------------------------------
   ],
   notification: {
