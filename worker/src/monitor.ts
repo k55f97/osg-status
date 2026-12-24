@@ -2,6 +2,12 @@ import { Env } from '.'
 import { MonitorTarget } from '../../types/config'
 import { withTimeout, fetchTimeout } from './util'
 
+// Upper bounds for a 'worker://' check proxy. Without them one hanging Durable
+// Object held back the state write and every alert of the whole cron run. 12 s
+// leaves room for a target that runs into its own 10 s timeout inside the proxy.
+const PROXY_TIMEOUT_MS = 12000
+const KILL_TIMEOUT_MS = 1000
+
 function isIpAddress(hostname: string): boolean {
   // `URL.hostname` strips brackets for IPv6, so a `:` reliably indicates an IPv6 literal here.
   if (hostname.includes(':')) return true
@@ -363,24 +369,26 @@ export async function doMonitor(monitor: MonitorTarget, defaultLocation: string,
   // so the local colo IS its configured region and it is true by definition.
   // With a `checkProxy` it only becomes true when the proxy really answered.
   let fromConfiguredRegion = monitor.checkProxy === undefined
+  let killed: Promise<unknown> | undefined
 
   if (monitor.checkProxy) {
     // Initiate a check using proxy (Geo-specific monitoring)
     try {
       console.log(`[${monitor.id}] Calling check proxy: ${monitor.checkProxy}`)
-      let resp
+      let resp: { location: string; status: { ping: number; up: boolean; err: string } }
       if (monitor.checkProxy.startsWith('worker://')) {
         const doLoc = monitor.checkProxy.replace('worker://', '')
         const doId = env.REMOTE_CHECKER_DO.idFromName(monitor.id)
         const doStub = env.REMOTE_CHECKER_DO.get(doId, {
           locationHint: doLoc as DurableObjectLocationHint,
         })
-        resp = await doStub.getLocationAndStatus(monitor)
         try {
-          // Kill the DO instance after use, to avoid extra resource usage
-          await doStub.kill()
-        } catch (err) {
-          // An error here is expected, ignore it
+          resp = await withTimeout(PROXY_TIMEOUT_MS, doStub.getLocationAndStatus(monitor))
+        } finally {
+          // Kill the DO instance after use, to avoid extra resource usage, also
+          // after a timeout. Awaited only before returning, so that it never
+          // delays the local fallback. An error here is expected, ignore it.
+          killed = withTimeout(KILL_TIMEOUT_MS, (async () => doStub.kill())()).catch(() => {})
         }
       } else if (monitor.checkProxy.startsWith('globalping://')) {
         resp = await getStatusWithGlobalPing(monitor)
@@ -414,6 +422,8 @@ export async function doMonitor(monitor: MonitorTarget, defaultLocation: string,
     // Initiate a check from the current location
     status = await getStatus(monitor)
   }
+
+  await killed
 
   console.log(`[${monitor.id}] Check result from ${checkLocation}: up=${status.up}, ping=${status.ping}, err=${status.err}`)
 

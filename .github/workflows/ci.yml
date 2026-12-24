@@ -65,6 +65,10 @@ jobs:
           npm ci
           npx wrangler deploy src/index.ts --outdir dist --dry-run
 
+      # Real Worker.scheduled with hanging check proxies, in real time.
+      - name: Haengender Messpunkt
+        run: node scripts/test/messpunkt-haenger.mjs
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -83,6 +87,12 @@ jobs:
 
       - name: Lint (next lint)
         run: npm run lint
+
+      - name: Riegel — Messregionen und Fallback
+        run: node scripts/check-messpunkt.mjs
+
+      - name: Rot-Beweis — Riegel Messregionen
+        run: node scripts/test/messpunkt.selftest.mjs
 
       # -----------------------------------------------------------------
       # EINWEG ZU PUSHOVER — Riegel und Rot-Beweise.

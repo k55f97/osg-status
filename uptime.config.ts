@@ -160,7 +160,7 @@ const workerConfig: WorkerConfig = {
     // per monitor id) is first created, and `loc` records the colo that
     // really answered. website_enam stays the second view on the website.
     //
-    // How it works (worker/src/monitor.ts:361-401): `checkProxy` is ONE
+    // How it works (doMonitor in worker/src/monitor.ts): `checkProxy` is ONE
     // value per monitor, not a list. A second region therefore means one
     // extra monitor entry, not an extra field.
     //   'worker://<hint>'  -> REMOTE_CHECKER_DO with a DurableObjectLocationHint:
@@ -168,11 +168,13 @@ const workerConfig: WorkerConfig = {
     //   'globalping://...' -> Globalping probes instead of a Cloudflare DO
     //
     // `checkProxyFallback: true` is MANDATORY here, not cosmetic. Without it
-    // monitor.ts:397-400 records a failure of the PROBE as `up: false` with
+    // monitor.ts records a failure of the PROBE as `up: false` with
     // "Unknown check proxy error" — a probe outage would be published as a
-    // service outage (fail-closed on the wrong axis). With it, monitor.ts:395-396
+    // service outage (fail-closed on the wrong axis). With it, monitor.ts
     // re-checks the target locally and the run is reported from the local
     // colo, so the page never claims a region it did not actually measure.
+    // A 'worker://' proxy that does not answer within 12 s counts as failed.
+    // scripts/check-messpunkt.mjs (CI) holds regions and fallback in place.
     //
     // Load: count the RPC calls, not the checks. monitor.ts makes TWO calls on
     // the DO stub per check, `getLocationAndStatus()` and then `kill()`, each
