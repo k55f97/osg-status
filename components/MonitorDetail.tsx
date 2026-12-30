@@ -5,6 +5,8 @@ import DetailChart from './DetailChart'
 import DetailBar from './DetailBar'
 import { getColor } from '@/util/color'
 import { codeToCountry } from '@/util/iata'
+import { formatDate } from '@/util/datetime'
+import { uptimePercentText } from '@/util/percent'
 import { maintenances } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
 
@@ -20,10 +22,10 @@ export default function MonitorDetail({
   if (!state.latency[monitor.id])
     return (
       <>
-        <Text mt="sm" fw={700}>
+        <Text mt="sm" fw={600}>
           {monitor.name}
         </Text>
-        <Text mt="sm" fw={700}>
+        <Text mt="sm" fw={600}>
           {t('No data available')}
         </Text>
       </>
@@ -51,19 +53,22 @@ export default function MonitorDetail({
         style={{
           width: '1.25em',
           height: '1.25em',
-          color: 'var(--osg-degraded, #b35c0a)',
+          color: 'var(--osg-degraded)',
           marginRight: '3px',
         }}
       />
     )
 
-  let totalTime = Date.now() / 1000 - state.incident[monitor.id][0].start[0]
+  // Labelled with its own period: everything the store still holds (at most about 90 days,
+  // worker/src/index.ts). The last 30 days stand in the legend under the bars.
+  const since = state.incident[monitor.id][0].start[0]
+  let totalTime = Date.now() / 1000 - since
   let downTime = 0
   for (let incident of state.incident[monitor.id]) {
     downTime += (incident.end ?? Date.now() / 1000) - incident.start[0]
   }
 
-  const uptimePercent = (((totalTime - downTime) / totalTime) * 100).toPrecision(4)
+  const uptimePercent = uptimePercentText(totalTime, downTime)
 
   // Where the most recent check actually ran. Until now this was only in the
   // latency-chart hover tooltip, i.e. invisible on touch devices — and with
@@ -75,13 +80,9 @@ export default function MonitorDetail({
 
   // Conditionally render monitor name with or without hyperlink based on monitor.url presence
   const monitorNameElement = (
-    <Text mt="sm" fw={700} style={{ display: 'inline-flex', alignItems: 'center' }}>
+    <Text mt="sm" fw={600} style={{ display: 'inline-flex', alignItems: 'center' }}>
       {monitor.statusPageLink ? (
-        <a
-          href={monitor.statusPageLink}
-          target="_blank"
-          style={{ display: 'inline-flex', alignItems: 'center', color: 'inherit' }}
-        >
+        <a href={monitor.statusPageLink} target="_blank" className="osg-tap">
           {statusIcon} {monitor.name}
         </a>
       ) : (
@@ -106,7 +107,10 @@ export default function MonitorDetail({
           className="osg-uptime"
           style={{ display: 'inline', color: getColor(uptimePercent, true) }}
         >
-          {t('Overall', { percent: uptimePercent })}
+          {t('Uptime since', {
+            percent: uptimePercent,
+            date: formatDate(new Date(since * 1000)),
+          })}
         </Text>
       </div>
 

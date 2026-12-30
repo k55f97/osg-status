@@ -3,7 +3,7 @@ import Head from 'next/head'
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
 import { maintenances, pageConfig } from '@/uptime.config'
 import Header from '@/components/Header'
-import { Box, Button, Center, Container, Group, Select } from '@mantine/core'
+import { Box, Button, Center, Container, Group, Select, Title } from '@mantine/core'
 import Footer from '@/components/Footer'
 import { useEffect, useState } from 'react'
 import MaintenanceAlert from '@/components/MaintenanceAlert'
@@ -116,12 +116,11 @@ export default function IncidentsPage({
         <link rel="icon" href={pageConfig.favicon ?? '/favicon.png'} />
       </Head>
 
-      <main>
-        <Header
-          style={{
-            marginBottom: '40px',
-          }}
-        />
+      <Header />
+      <main className="osg-main">
+        <Title order={1} className="osg-h1">
+          {t('Incidents')}
+        </Title>
         <Center>
           <Container size="md" style={{ width: '100%' }}>
             <Group justify="end" mb="md">
@@ -149,7 +148,7 @@ export default function IncidentsPage({
               <Button variant="default" onClick={() => (window.location.hash = prev)}>
                 {t('Backwards')}
               </Button>
-              <Box style={{ alignSelf: 'center', fontWeight: 500, fontSize: 18 }}>
+              <Box style={{ alignSelf: 'center', fontWeight: 500, fontSize: 17 }}>
                 {selectedMonth}
               </Box>
               <Button variant="default" onClick={() => (window.location.hash = next)}>
@@ -158,8 +157,8 @@ export default function IncidentsPage({
             </Group>
           </Container>
         </Center>
-        <Footer />
       </main>
+      <Footer />
     </>
   )
 }

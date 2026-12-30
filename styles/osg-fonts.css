@@ -1,44 +1,56 @@
 /*
- * osg-fonts.css — self-hosted brand faces, copied verbatim (same woff2
- * files) from openshopgraph-frontend-v2 src/styles/site-fonts.css so the
- * status page renders with the same type system as openshopgraph.org.
- * No font CDNs at runtime — files live in /public/fonts/.
+ * Schriften wie openshopgraph.com: Inter (Text) und Martian Mono (Zahlen). Dateien und die Masse der
+ * Ersatzschrift "Inter Fallback" stammen aus dem Hauptrepo (apps/frontend-v2/public/fonts,
+ * shared/merveStartFigma.ts). Keine fremden Schriftdienste.
  */
-
 @font-face {
-  font-family: 'Cabinet Grotesk';
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/cabinet-grotesk-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/cabinet-grotesk-800.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Switzer';
+  font-family: 'Inter';
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url('/fonts/switzer-400.woff2') format('woff2');
+  src: url('/fonts/inter-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Switzer';
+  font-family: 'Inter';
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url('/fonts/switzer-500.woff2') format('woff2');
+  src: url('/fonts/inter-500.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Switzer';
+  font-family: 'Inter';
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  src: url('/fonts/switzer-600.woff2') format('woff2');
+  src: url('/fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 106.56%;
+  ascent-override: 90.91%;
+  descent-override: 22.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 107.5%;
+  ascent-override: 90.12%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 600;
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 101.29%;
+  ascent-override: 95.64%;
+  descent-override: 23.81%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Martian Mono';
@@ -53,13 +65,4 @@
   font-style: normal;
   font-display: swap;
   src: url('/fonts/martian-mono-600.woff2') format('woff2');
-}
-
-:root {
-  --font-display:
-    'Cabinet Grotesk', 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
-    Arial, sans-serif;
-  --font-body:
-    'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-facts: 'Martian Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
 }

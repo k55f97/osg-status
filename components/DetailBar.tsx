@@ -1,4 +1,5 @@
 import { MonitorState, MonitorTarget } from '@/types/config'
+import { uptimePercentText } from '@/util/percent'
 import { getColor } from '@/util/color'
 import { formatDate, formatHourMinute } from '@/util/datetime'
 import { Box, Tooltip, Modal } from '@mantine/core'
@@ -59,7 +60,7 @@ export default function DetailBar({
         for (let i = 0; i < incident.error.length; i++) {
           let partStart = incident.start[i]
           let partEnd =
-            i === incident.error.length - 1 ? incident.end ?? currentTime : incident.start[i + 1]
+            i === incident.error.length - 1 ? (incident.end ?? currentTime) : incident.start[i + 1]
           partStart = Math.max(partStart, dayStart)
           partEnd = Math.min(partEnd, dayEnd)
 
@@ -74,7 +75,7 @@ export default function DetailBar({
 
     windowMonitorTime += Math.max(0, dayMonitorTime)
     windowDownTime += Math.max(0, dayDownTime)
-    const dayPercent = (((dayMonitorTime - dayDownTime) / dayMonitorTime) * 100).toPrecision(4)
+    const dayPercent = uptimePercentText(dayMonitorTime, dayDownTime)
 
     uptimePercentBars.push(
       <Tooltip
@@ -106,7 +107,7 @@ export default function DetailBar({
         <div
           className="osg-bar"
           style={{
-            height: '42px',
+            height: '44px',
             // claude.com-style: 30 bars share the full row width.
             flex: '1 1 0',
             minWidth: '4px',
@@ -165,16 +166,14 @@ export default function DetailBar({
           justifyContent: 'space-between',
           alignItems: 'baseline',
           fontSize: '13px',
-          opacity: 0.75,
+          color: 'var(--mantine-color-dimmed)',
           marginBottom: '6px',
         }}
       >
         <span>{t('30 days ago')}</span>
         <span className="num">
           {windowMonitorTime > 0
-            ? t('window uptime', {
-                percent: (((windowMonitorTime - windowDownTime) / windowMonitorTime) * 100).toPrecision(4),
-              })
+            ? t('window uptime', { percent: uptimePercentText(windowMonitorTime, windowDownTime) })
             : t('No Data')}
         </span>
         <span>{t('Today')}</span>
