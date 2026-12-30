@@ -36,5 +36,6 @@
   "Backwards": "← 上個月",
   "Forward": "下個月 →",
   "30 days ago": "30 天前",
+  "window uptime": "{{percent}} % 在線率",
   "Today": "今天"
 }

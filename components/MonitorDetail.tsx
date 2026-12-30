@@ -6,6 +6,7 @@ import DetailBar from './DetailBar'
 import { getColor } from '@/util/color'
 import { codeToCountry } from '@/util/iata'
 import { formatDate } from '@/util/datetime'
+import { uptimePercentText } from '@/util/percent'
 import { maintenances } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
 
@@ -58,8 +59,8 @@ export default function MonitorDetail({
       />
     )
 
-  // One number per service, labelled with its own period: everything the store still holds (at most
-  // about 90 days, worker/src/index.ts). Measurement and formula are unchanged.
+  // Labelled with its own period: everything the store still holds (at most about 90 days,
+  // worker/src/index.ts). The last 30 days stand in the legend under the bars.
   const since = state.incident[monitor.id][0].start[0]
   let totalTime = Date.now() / 1000 - since
   let downTime = 0
@@ -67,7 +68,7 @@ export default function MonitorDetail({
     downTime += (incident.end ?? Date.now() / 1000) - incident.start[0]
   }
 
-  const uptimePercent = (((totalTime - downTime) / totalTime) * 100).toPrecision(4)
+  const uptimePercent = uptimePercentText(totalTime, downTime)
 
   // Where the most recent check actually ran. Until now this was only in the
   // latency-chart hover tooltip, i.e. invisible on touch devices — and with

@@ -36,5 +36,6 @@
   "Backwards": "← Zurück",
   "Forward": "Vorwärts →",
   "30 days ago": "vor 30 Tagen",
+  "window uptime": "{{percent}} % Verfügbarkeit",
   "Today": "Heute"
 }

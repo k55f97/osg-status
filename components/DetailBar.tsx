@@ -1,4 +1,5 @@
 import { MonitorState, MonitorTarget } from '@/types/config'
+import { uptimePercentText } from '@/util/percent'
 import { getColor } from '@/util/color'
 import { formatDate, formatHourMinute } from '@/util/datetime'
 import { Box, Tooltip, Modal } from '@mantine/core'
@@ -36,6 +37,8 @@ export default function DetailBar({
   // Owner direction 2026-07-13 (status.claude.com reference, HTML
   // inspected): fixed 30-day window with a legend row ("30 days ago —
   // uptime% — Today") is clearer than any variable-length scheme.
+  let windowMonitorTime = 0
+  let windowDownTime = 0
   for (let i = 29; i >= 0; i--) {
     const dayStart = Math.round(todayStart.getTime() / 1000) - i * 86400
     const dayEnd = dayStart + 86400
@@ -70,7 +73,9 @@ export default function DetailBar({
       }
     }
 
-    const dayPercent = (((dayMonitorTime - dayDownTime) / dayMonitorTime) * 100).toPrecision(4)
+    windowMonitorTime += Math.max(0, dayMonitorTime)
+    windowDownTime += Math.max(0, dayDownTime)
+    const dayPercent = uptimePercentText(dayMonitorTime, dayDownTime)
 
     uptimePercentBars.push(
       <Tooltip
@@ -166,6 +171,11 @@ export default function DetailBar({
         }}
       >
         <span>{t('30 days ago')}</span>
+        <span className="num">
+          {windowMonitorTime > 0
+            ? t('window uptime', { percent: uptimePercentText(windowMonitorTime, windowDownTime) })
+            : t('No Data')}
+        </span>
         <span>{t('Today')}</span>
       </Box>
     </>
