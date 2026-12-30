@@ -1,3 +1,4 @@
+import { useComputedColorScheme } from '@mantine/core'
 import { Line } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
@@ -34,6 +35,14 @@ export default function DetailChart({
   state: MonitorState
 }) {
   const { t } = useTranslation('common')
+  // Canvas cannot use CSS variables: read the tokens, re-rendered when the colour scheme flips.
+  useComputedColorScheme('light')
+  const css = getComputedStyle(document.documentElement)
+  const token = (name: string) => css.getPropertyValue(name).trim()
+  ChartJS.defaults.font.family = token('--font-facts')
+  ChartJS.defaults.font.size = 13
+  ChartJS.defaults.color = token('--muted')
+  ChartJS.defaults.borderColor = token('--m-hair')
   const latencyData = state.latency[monitor.id].map((point) => ({
     x: point.time * 1000,
     y: point.ping,
@@ -44,7 +53,7 @@ export default function DetailChart({
     datasets: [
       {
         data: latencyData,
-        borderColor: 'rgb(112, 119, 140)',
+        borderColor: token('--muted'),
         borderWidth: 2,
         radius: 0,
         cubicInterpolationMode: 'monotone' as const,
@@ -79,6 +88,7 @@ export default function DetailChart({
         display: false,
       },
       title: {
+        font: { weight: 600 },
         display: true,
         text: t('Response times'),
         align: 'start' as const,

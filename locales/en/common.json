@@ -11,7 +11,8 @@
   "Show": "[Show]",
   "Operational": "Operational",
   "No data available": "No data available, please make sure you have deployed your workers with latest config and check your worker status!",
-  "Overall": "Overall: {{percent}}%",
+  "Service status": "Service status",
+  "Uptime since": "{{percent}} % uptime since {{date}}",
   "No Data": "No Data",
   "percent at date": "{{percent}}% at {{date}}",
   "Down for": "Down for {{duration}} (click for detail)",
@@ -38,7 +39,6 @@
   "Backwards": "← Backwards",
   "Forward": "Forward →",
   "30 days ago": "30 days ago",
-  "window uptime": "{{percent}} % uptime",
   "Today": "Today",
   "Checked from": "Checked from {{location}}"
 }

@@ -1,5 +1,5 @@
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
-import { Center, Container, Title, Collapse, Button, Box } from '@mantine/core'
+import { Container, Title, Text, Collapse, Box } from '@mantine/core'
 import { IconCircleCheck, IconAlertCircle, IconPlus, IconMinus } from '@tabler/icons-react'
 import { useEffect, useState } from 'react'
 import MaintenanceAlert from './MaintenanceAlert'
@@ -48,16 +48,28 @@ export default function OverallStatus({
 
   // Banner styling (green when all-ok, red when down, amber when partial).
   let bannerBg = 'var(--osg-ok)'
-  let bannerFg = '#fff'
-  let bannerIcon = <IconCircleCheck style={{ width: 28, height: 28, color: '#fff', flex: '0 0 auto' }} />
+  let bannerFg = 'var(--osg-on-state)'
+  let bannerIcon = (
+    <IconCircleCheck
+      style={{ width: 28, height: 28, color: 'var(--osg-on-state)', flex: '0 0 auto' }}
+    />
+  )
   if (state.overallUp === 0 && state.overallDown === 0) {
-    bannerBg = 'var(--osg-nodata, #9aa0ad)'
+    bannerBg = 'var(--m-rand-stark)'
   } else if (state.overallUp === 0) {
     bannerBg = 'var(--osg-down)'
-    bannerIcon = <IconAlertCircle style={{ width: 28, height: 28, color: '#fff', flex: '0 0 auto' }} />
+    bannerIcon = (
+      <IconAlertCircle
+        style={{ width: 28, height: 28, color: 'var(--osg-on-state)', flex: '0 0 auto' }}
+      />
+    )
   } else if (state.overallDown > 0) {
-    bannerBg = 'var(--osg-degraded, #b35c0a)'
-    bannerIcon = <IconAlertCircle style={{ width: 28, height: 28, color: '#fff', flex: '0 0 auto' }} />
+    bannerBg = 'var(--osg-degraded)'
+    bannerIcon = (
+      <IconAlertCircle
+        style={{ width: 28, height: 28, color: 'var(--osg-on-state)', flex: '0 0 auto' }}
+      />
+    )
   }
 
   const [openTime] = useState(Math.round(Date.now() / 1000))
@@ -84,8 +96,8 @@ export default function OverallStatus({
     .filter((m) => now >= new Date(m.start) && (!m.end || now <= new Date(m.end)))
     .map((maintenance) => ({
       ...maintenance,
-      monitors: maintenance.monitors?.map(
-        (monitorId) => monitors.find((mon) => monitorId === mon.id)!
+      monitors: maintenance.monitors?.map((monitorId) =>
+        monitors.find((mon) => monitorId === mon.id)!
       ),
     }))
 
@@ -95,8 +107,8 @@ export default function OverallStatus({
     .filter((m) => now < new Date(m.start))
     .map((maintenance) => ({
       ...maintenance,
-      monitors: maintenance.monitors?.map(
-        (monitorId) => monitors.find((mon) => monitorId === mon.id)!
+      monitors: maintenance.monitors?.map((monitorId) =>
+        monitors.find((mon) => monitorId === mon.id)!
       ),
     }))
 
@@ -112,37 +124,38 @@ export default function OverallStatus({
           margin: '0 auto',
           display: 'flex',
           alignItems: 'center',
-          gap: '14px',
-          padding: '18px 22px',
-          borderRadius: '10px',
+          gap: '12px',
+          padding: '16px 24px',
+          borderRadius: '12px',
           background: bannerBg,
           color: bannerFg,
         }}
       >
         {bannerIcon}
-        <Title order={2} style={{ margin: 0, color: bannerFg, fontWeight: 650 }}>
+        <Title order={2} style={{ margin: 0, color: bannerFg, fontWeight: 600 }}>
           {statusString}
         </Title>
       </Box>
-      <Title mt="xs" style={{ textAlign: 'center', color: '#70778c' }} order={6}>
+      <Text mt="xs" size="sm" c="dimmed" ta="center">
         {t('Last updated on', {
           date: formatDateTime(new Date(state.lastUpdate * 1000)),
           seconds: currentTime - state.lastUpdate,
         })}
-      </Title>
+      </Text>
 
       {/* Upcoming Maintenance */}
       {upcomingMaintenances.length > 0 && (
         <>
-          <Title mt="4px" style={{ textAlign: 'center', color: '#70778c' }} order={5}>
+          <Text mt={4} size="sm" c="dimmed" ta="center">
             {t('upcoming maintenance', { count: upcomingMaintenances.length })}{' '}
-            <span
-              style={{ textDecoration: 'underline', cursor: 'pointer' }}
+            <button
+              type="button"
+              className="osg-tap"
               onClick={() => setExpandUpcoming(!expandUpcoming)}
             >
               {expandUpcoming ? t('Hide') : t('Show')}
-            </span>
-          </Title>
+            </button>
+          </Text>
 
           <Collapse in={expandUpcoming}>
             {upcomingMaintenances.map((maintenance, idx) => (

@@ -23,7 +23,7 @@ export default function NoIncidentsAlert({
         <span
           style={{
             fontSize: '1rem',
-            fontWeight: 700,
+            fontWeight: 600,
           }}
         >
           {noData ? t('No incident data') : t('No incidents in this month')}

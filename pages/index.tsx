@@ -5,7 +5,7 @@ import { maintenances, pageConfig } from '@/uptime.config'
 import OverallStatus from '@/components/OverallStatus'
 import Header from '@/components/Header'
 import MonitorList from '@/components/MonitorList'
-import { Center, Text } from '@mantine/core'
+import { Center, Text, Title } from '@mantine/core'
 import MonitorDetail from '@/components/MonitorDetail'
 import Footer from '@/components/Footer'
 import { useTranslation } from 'react-i18next'
@@ -30,12 +30,22 @@ export default function Home({
   if (monitorId) {
     const monitor = monitors.find((monitor) => monitor.id === monitorId)
     if (!monitor || !state) {
-      return <Text fw={700}>{t('Monitor not found', { id: monitorId })}</Text>
+      return (
+        <main>
+          <Title order={1} className="osg-h1">
+            {t('Service status')}
+          </Title>
+          <Text fw={600}>{t('Monitor not found', { id: monitorId })}</Text>
+        </main>
+      )
     }
     return (
-      <div style={{ maxWidth: '810px' }}>
+      <main style={{ maxWidth: '810px' }}>
+        <Title order={1} className="osg-h1">
+          {t('Service status')}
+        </Title>
         <MonitorDetail monitor={monitor} state={state} />
-      </div>
+      </main>
     )
   }
 
@@ -46,12 +56,15 @@ export default function Home({
         <link rel="icon" href={pageConfig.favicon ?? '/favicon.png'} />
       </Head>
 
-      <main>
-        <Header />
+      <Header />
+      <main className="osg-main">
+        <Title order={1} className="osg-h1">
+          {t('Service status')}
+        </Title>
 
         {state.lastUpdate === 0 ? (
           <Center>
-            <Text fw={700}>{t('Monitor State not defined')}</Text>
+            <Text fw={600}>{t('Monitor State not defined')}</Text>
           </Center>
         ) : (
           <div>
@@ -59,9 +72,8 @@ export default function Home({
             <MonitorList monitors={monitors} state={state} />
           </div>
         )}
-
-        <Footer />
       </main>
+      <Footer />
     </>
   )
 }

@@ -26,14 +26,16 @@ export default function MaintenanceAlert({
         <span
           style={{
             fontSize: '1rem',
-            fontWeight: 700,
+            fontWeight: 600,
           }}
         >
           {(upcoming ? t('Upcoming') : '') + (maintenance.title || t('Scheduled Maintenance'))}
         </span>
       }
       color={
-        upcoming ? pageConfig.maintenances?.upcomingColor ?? 'gray' : maintenance.color || 'yellow'
+        upcoming
+          ? (pageConfig.maintenances?.upcomingColor ?? 'gray')
+          : maintenance.color || 'yellow'
       }
       withCloseButton={false}
       style={{ margin: '16px auto 0 auto', ...style }}
@@ -43,8 +45,8 @@ export default function MaintenanceAlert({
         style={{
           ...{
             top: 10,
-            fontSize: '0.85rem',
-            borderRadius: 6,
+            fontSize: 13,
+            borderRadius: 8,
           },
           ...(isDesktop
             ? {
@@ -63,11 +65,11 @@ export default function MaintenanceAlert({
             gridColumnGap: '3px',
           }}
         >
-          <div style={{ textAlign: 'right', fontWeight: 'bold' }}>
+          <div style={{ textAlign: 'right', fontWeight: 600 }}>
             {upcoming ? t('Scheduled for') : t('From')}
           </div>
           <div>{formatDateTime(new Date(maintenance.start))}</div>
-          <div style={{ textAlign: 'right', fontWeight: 'bold' }}>
+          <div style={{ textAlign: 'right', fontWeight: 600 }}>
             {upcoming ? t('Expected end') : t('To')}
           </div>
           <div>

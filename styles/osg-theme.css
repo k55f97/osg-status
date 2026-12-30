@@ -1,68 +1,104 @@
 /*
- * osg-theme.css — remaps Mantine's CSS custom properties to the
- * openshopgraph.org design tokens (see openshopgraph-frontend-v2
- * src/styles/site-tokens.css, "source of truth"). Scoped to the
- * [data-mantine-color-scheme] attribute Mantine already sets, so this
- * keeps following prefers-color-scheme via ColorSchemeScript
- * defaultColorScheme="auto" — same behaviour as the main site.
- *
- * Semantic monitor-state colors (operational green / down red used by
- * Mantine's own IconCircleCheck/IconAlertCircle + accordion chevrons) are
- * left untouched on purpose — only chrome (surfaces, borders, text,
- * type, radius) is re-themed.
+ * osg-theme.css: Mantine auf das Designsystem von openshopgraph.com legen.
+ * EIGENE ERGAENZUNG: Merve hat keine Statusseite entworfen. Farben, Masse und Schriftstufen sind aus
+ * ihrem Rahmen abgeleitet (Hauptrepo: shared/merveTokens.ts, shared/merveHuelle.ts, shared/merveStartFigma.ts).
+ * Schriftskala: 13 / 14 / 16 / 17 / 20 / 28 / 40. Nur 400, 500 und 600.
+ * ":root:root" schlaegt die Vorgaben, die MantineProvider zur Laufzeit auf ":root" setzt.
  */
 
-:root {
+:root:root {
   --font-display:
-    'Cabinet Grotesk', 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
+    'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
     Arial, sans-serif;
-  --font-body:
-    'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-facts: 'Martian Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  --font-body: var(--font-display);
 
   --mantine-font-family: var(--font-body);
   --mantine-font-family-headings: var(--font-display);
   --mantine-font-family-monospace: var(--font-facts);
 
+  --mantine-font-size-xs: 13px;
+  --mantine-font-size-sm: 14px;
+  --mantine-font-size-md: 16px;
+  --mantine-font-size-lg: 17px;
+  --mantine-font-size-xl: 20px;
+  --mantine-heading-font-weight: 600;
+  --mantine-h1-font-size: 28px;
+  --mantine-h1-line-height: 1.3;
+  --mantine-h1-font-weight: 600;
+  --mantine-h2-font-size: 20px;
+  --mantine-h2-line-height: 1.4;
+  --mantine-h2-font-weight: 600;
+
   --mantine-radius-xs: 4px;
   --mantine-radius-sm: 8px;
   --mantine-radius-md: 12px;
   --mantine-radius-lg: 16px;
+
+  --tap-min: 44px;
+  --m-pad: 16px;
+}
+
+@media (min-width: 961px) {
+  :root:root {
+    --mantine-h1-font-size: 40px;
+    --mantine-h1-line-height: 1.2;
+    --m-pad: clamp(24px, 8.3334vw, 120px);
+  }
 }
 
 :root[data-mantine-color-scheme='light'] {
-  /* Monitor-state colors (util/color.ts): single healthy tone = the main
-     site's --ok green; incident red; neutral for "no data". Binary only —
-     no yellow/orange gradations (owner decision 2026-07-13). */
-  --osg-ok: #1f7a4d; /* --ok (site-tokens.css) */
-  --osg-down: #b91c1c;
-  --osg-degraded: #b35c0a; /* white text 4.7:1 (was #d98a2b, 2.8:1) */
-  --osg-nodata: #d6d3cb;
+  --ink: #3d3a36;
+  --muted: #615e5a;
+  --m-hair: #e4e2dd;
+  --m-rand: #d3d1cb;
+  --m-rand-stark: #888681;
+  --surface-band: #f0ede9;
+  --foot-bg: var(--ink);
+
+  /* Zustandsfarben (util/color.ts). Binaer: in Ordnung oder Stoerung. */
+  --osg-ok: var(--ok);
+  --osg-down: var(--bad);
+  --osg-degraded: var(--warn);
+  --osg-nodata: #d3d1cb;
+  --osg-on-state: #ffffff;
 
   --mantine-color-body: var(--paper);
   --mantine-color-text: var(--ink);
-  --mantine-color-white: var(--card); /* Card/Paper surfaces */
-  --mantine-color-anchor: var(--ink); /* chrome links read as brand, not generic blue */
+  --mantine-color-white: var(--card);
+  --mantine-color-anchor: var(--ink);
   --mantine-color-dimmed: var(--muted);
-  --mantine-color-default-border: var(--hair);
-  --mantine-color-gray-3: var(--hair); /* Card.Section border */
-  --mantine-primary-color-filled: var(--ink); /* matches .btn-dark on the main site */
+  --mantine-color-default-border: var(--m-hair);
+  --mantine-color-gray-3: var(--m-hair);
+  --mantine-primary-color-filled: var(--ink);
   --mantine-primary-color-filled-hover: #2a2a26;
 }
 
+/* design.css schaltet Dunkel ueber [data-theme], Mantine ueber data-mantine-color-scheme. */
 :root[data-mantine-color-scheme='dark'] {
-  --osg-ok: #4caf82; /* --ok (dark) */
-  --osg-down: #e5534b;
-  --osg-nodata: #3a382f;
+  --paper: #161512;
+  --card: #1e1d1a;
+  --ink: #edeae3;
+  --muted: #9a978e;
+  --m-hair: #2e2c27;
+  --m-rand: #d3d1cb;
+  --m-rand-stark: #888681;
+  --surface-band: #1a1917;
+  --foot-bg: #0c0b0a;
 
-  --mantine-color-body: #161512; /* --paper (dark) */
-  --mantine-color-text: #edeae3; /* --ink (dark) */
-  --mantine-color-dark-6: #1e1d1a; /* --card (dark); Card surface */
-  --mantine-color-dark-4: #2e2c27; /* --hair (dark); Card.Section border */
-  --mantine-color-anchor: #edeae3;
-  --mantine-color-dimmed: #9a978e; /* --muted (dark) */
-  --mantine-color-default-border: #2e2c27;
-  --mantine-primary-color-filled: #edeae3;
+  --osg-ok: #4caf82;
+  --osg-down: #c97a6d;
+  --osg-degraded: #c9a44c;
+  --osg-nodata: #3a382f;
+  --osg-on-state: #161512;
+
+  --mantine-color-body: var(--paper);
+  --mantine-color-text: var(--ink);
+  --mantine-color-dark-6: var(--card);
+  --mantine-color-dark-4: var(--m-hair);
+  --mantine-color-anchor: var(--ink);
+  --mantine-color-dimmed: var(--muted);
+  --mantine-color-default-border: var(--m-hair);
+  --mantine-primary-color-filled: var(--ink);
   --mantine-primary-color-filled-hover: #d9d5cc;
 }
 
@@ -70,63 +106,59 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- OSG brand header (replaces the generic UptimeFlare logo) ---------- */
-.osg-brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--mantine-color-text);
-  text-decoration: none;
+b,
+strong {
+  font-weight: 600;
 }
-.osg-brand:hover {
-  opacity: 0.85;
+
+/* Tippflaechen mindestens 44 px. */
+.mantine-Button-root,
+.mantine-Input-input,
+.mantine-Accordion-control,
+.mantine-Select-option,
+.mantine-CloseButton-root,
+.osg-tap {
+  min-height: var(--tap-min);
 }
-.osg-brand .osg-mark {
-  width: 19px;
-  height: 19px;
-  border-radius: 6px;
-  background: var(--mantine-color-text);
+.mantine-CloseButton-root {
+  min-width: var(--tap-min);
+}
+.osg-tap {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-}
-.osg-brand .osg-mark svg {
-  display: block;
-}
-.osg-status-label {
-  font-weight: 500;
-  color: var(--mantine-color-dimmed);
+  min-width: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
-/* ---------- Prominent per-monitor uptime % (MonitorDetail.tsx) ---------- */
+.mantine-Alert-title {
+  font-weight: 600;
+}
+
+.osg-main {
+  padding-bottom: 64px;
+}
+.osg-h1 {
+  margin: 0 auto 16px;
+  max-width: 897px;
+  text-align: center;
+}
+
+/* Verfuegbarkeit je Dienst (MonitorDetail.tsx) */
 .osg-uptime {
   font-family: var(--font-facts);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+  text-align: right;
 }
 
-/* ---------- OSG footer line (Footer.tsx customFooter) ---------- */
-.osg-footer {
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--mantine-color-dimmed);
-  margin-top: 10px;
-  line-height: 1.6;
-}
-.osg-footer a {
-  color: var(--mantine-color-text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* ---------- Day bars (DetailBar.tsx): show which bar the tooltip belongs to ---------- */
+/* Tagesbalken (DetailBar.tsx): zeigt, zu welchem Balken der Hinweis gehoert */
 .osg-bar:hover {
   outline: 2px solid var(--mantine-color-text);
   outline-offset: 1px;

@@ -11,7 +11,8 @@
   "Show": "[zeigen]",
   "Operational": "Funktionsfähig",
   "No data available": "Keine Daten verfügbar, stelle sicher dass der Worker mit der letzten Config-Version deployed wurde und prüfe den Worker-Status!",
-  "Overall": "Gesamt: {{percent}}%",
+  "Service status": "Dienststatus",
+  "Uptime since": "{{percent}} % verfügbar seit {{date}}",
   "No Data": "Keine Daten",
   "percent at date": "{{percent}}% am {{date}}",
   "Down for": "Ausfall für {{duration}} (Klick für Details)",
@@ -35,6 +36,5 @@
   "Backwards": "← Zurück",
   "Forward": "Vorwärts →",
   "30 days ago": "vor 30 Tagen",
-  "window uptime": "{{percent}} % Verfügbarkeit",
   "Today": "Heute"
 }

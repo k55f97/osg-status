@@ -11,7 +11,8 @@
   "Show": "[显示]",
   "Operational": "在线",
   "No data available": "暂无数据，请确保您已使用最新配置部署了 Worker 并检查 Worker 状态！",
-  "Overall": "总可用率: {{percent}}%",
+  "Service status": "服务状态",
+  "Uptime since": "自 {{date}} 起可用率 {{percent}}%",
   "No Data": "暂无数据",
   "percent at date": "{{percent}}% 于 {{date}}",
   "Down for": "故障持续 {{duration}} (点击查看详情)",
@@ -35,6 +36,5 @@
   "Backwards": "← 上一月",
   "Forward": "下一月 →",
   "30 days ago": "30 天前",
-  "window uptime": "{{percent}} % 在线率",
   "Today": "今天"
 }

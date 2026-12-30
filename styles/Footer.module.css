@@ -1,62 +1,91 @@
+/* Fuss wie openshopgraph.com (Hauptrepo shared/merveStartFigma.ts: .m-foot). */
 .footer {
-  margin-top: rem(48px);
-  padding: rem(32px) 0 rem(24px);
-  border-top: rem(1px) solid var(--mantine-color-default-border);
-  font-size: var(--mantine-font-size-sm);
-  color: var(--mantine-color-dimmed);
+  margin-top: 64px;
+  padding: 32px var(--m-pad);
+  background: var(--foot-bg);
+  color: var(--m-rand);
+  font-size: 16px;
+  line-height: 24px;
 }
 
-.disclosure {
-  margin: 0 0 rem(24px);
-  line-height: 1.6;
-  max-width: rem(560px);
-}
-
-.disclosure strong {
-  font-family: var(--font-display);
-  color: var(--mantine-color-text);
-  margin-right: rem(8px);
-}
-
-.cols {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(rem(140px), 1fr));
-  gap: rem(24px);
-}
-
-.colTitle {
-  margin: 0 0 rem(8px);
-  font-family: var(--font-display);
-  font-size: var(--mantine-font-size-sm);
-  font-weight: 700;
-  color: var(--mantine-color-text);
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.wrap {
   display: flex;
   flex-direction: column;
-  gap: rem(6px);
+  gap: 32px;
+  max-width: 1200px;
+  margin-inline: auto;
 }
 
-.footer a {
-  color: var(--mantine-color-dimmed);
+.top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 16px;
+}
+
+.brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.brand p {
+  margin: 0;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 28px;
+  color: #fff;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.col a,
+.legal a {
+  min-width: var(--tap-min);
+  padding-block: 10px;
+  color: #fff;
   text-decoration: none;
 }
 
-.footer a:hover {
-  color: var(--mantine-color-text);
+.col a:hover,
+.legal a:hover {
   text-decoration: underline;
-  text-underline-offset: 2px;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--m-rand-stark);
 }
 
 .legal {
   display: flex;
   flex-wrap: wrap;
-  gap: rem(8px) rem(16px);
-  margin-top: rem(24px);
-  padding-top: rem(16px);
-  border-top: rem(1px) solid var(--mantine-color-default-border);
+  gap: 0 16px;
+}
+
+@media (min-width: 961px) {
+  .footer {
+    padding-top: 48px;
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .brand {
+    grid-column: auto;
+  }
 }
