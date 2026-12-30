@@ -88,7 +88,7 @@ export default function DetailChart({
         display: false,
       },
       title: {
-        font: { weight: 600 },
+        font: { weight: '600' },
         display: true,
         text: t('Response times'),
         align: 'start' as const,
